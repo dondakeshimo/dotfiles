@@ -33,4 +33,6 @@ fi
 export PATH="$PATH":"$HOME/.pub-cache/bin"
 
 # mise
-eval "$(mise activate zsh)"
+if has "mise"; then
+    eval "$(mise activate zsh)"
+fi

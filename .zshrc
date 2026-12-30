@@ -4,8 +4,9 @@ source $HOME/.zsh/00_zshenv.zsh
 # zsh setting only on TMUX #
 # ------------------------ #
 if [ -z "$TMUX" ]; then
-    $HOME/bin/tmux-builder
-    exit 0
+    # Close this shell only when tmux actually ran. Otherwise (SSH, docker,
+    # tmux not installed, ...) keep it as a plain zsh.
+    $HOME/bin/tmux-builder && exit 0
 fi
 
 source $HOME/.zsh/sheldon.zsh
