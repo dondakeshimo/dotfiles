@@ -25,14 +25,16 @@ fi
 export PATH="$HOME/.poetry/bin:$PATH"
 export POETRY_VIRTUALENVS_IN_PROJECT=true
 
-# flutter with mise setting
-FLUTTER_PATH="$(mise where flutter 2>/dev/null)"
-if [ -n "$FLUTTER_PATH" ]; then
-    export PATH="$FLUTTER_PATH/bin":"$PATH"
-fi
+# dart pub setting
 export PATH="$PATH":"$HOME/.pub-cache/bin"
 
 # mise
 if has "mise"; then
+    # flutter with mise setting
+    FLUTTER_PATH="$(mise where flutter 2>/dev/null)"
+    if [ -n "$FLUTTER_PATH" ]; then
+        export PATH="$FLUTTER_PATH/bin":"$PATH"
+    fi
+
     eval "$(mise activate zsh)"
 fi
