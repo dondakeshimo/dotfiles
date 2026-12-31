@@ -2,6 +2,8 @@
 
 - Don't describe package's overview here as code comments, refer to each package's help page.
 - Lazy setting is rough because enough comfortable speed now.
+- Prefer the latest semver release (defaults.version = "*").
+  Use `version = false` (track the branch) for plugins whose latest release is more than a year old.
 
 --]]
 
@@ -72,6 +74,7 @@ require("lazy").setup({
     },
     {
       "nvim-treesitter/nvim-treesitter-context",
+      version = false,
       dependencies = {
         "nvim-treesitter/nvim-treesitter",
       },
@@ -211,6 +214,7 @@ require("lazy").setup({
     },
     {
       "hrsh7th/nvim-cmp",
+      version = false,
       lazy = true,
       event = "InsertEnter",
       dependencies = {
@@ -342,6 +346,7 @@ require("lazy").setup({
     },
     {
       "nvim-tree/nvim-web-devicons",
+      version = false,
       lazy = true,
       event = "VeryLazy",
     },
@@ -499,6 +504,7 @@ require("lazy").setup({
     },
     {
       "nvim-telescope/telescope-frecency.nvim",
+      version = false,
       lazy = true,
       event = "VeryLazy",
       dependencies = { "kkharji/sqlite.lua" },
@@ -508,24 +514,29 @@ require("lazy").setup({
     },
     {
       "nvim-lua/plenary.nvim",
+      version = false,
       lazy = true,
       event = "VeryLazy",
     },
     {
       "kkharji/sqlite.lua",
+      version = false,
       lazy = true,
       event = "VeryLazy",
     },
     {
       "MunifTanjim/nui.nvim",
+      version = false,
       lazy = true,
       event = "VeryLazy",
     },
     {
       "machakann/vim-sandwich",
+      version = false,
     },
     {
       'windwp/nvim-autopairs',
+      version = false,
       event = "InsertEnter",
       opts = {},
     },
@@ -585,6 +596,7 @@ require("lazy").setup({
     },
     {
       "almo7aya/openingh.nvim",
+      version = false,
       lazy = true,
       cmd = {
         "OpenInGHFile",
@@ -594,6 +606,7 @@ require("lazy").setup({
     },
     {
       "TimUntersberger/neogit",
+      version = false,
       dependencies = "nvim-lua/plenary.nvim",
       lazy = true,
       keys = { "<leader>g" },
@@ -605,6 +618,7 @@ require("lazy").setup({
     },
     {
       "junegunn/vim-easy-align",
+      version = false,
       lazy = true,
       event = "InsertEnter",
       config = function()
@@ -634,6 +648,7 @@ require("lazy").setup({
     },
     {
       "maxmx03/solarized.nvim",
+      version = false,
       lazy = false,
       priority = 1000,
       opts = {},
@@ -654,6 +669,7 @@ require("lazy").setup({
     },
     {
       "mfussenegger/nvim-dap",
+      version = false,
       lazy = true,
       config = function()
         vim.keymap.set({ "n" }, "<leader>dm", ":lua require'dap'.toggle_breakpoint()<CR>",
@@ -667,6 +683,7 @@ require("lazy").setup({
     },
     {
       "rcarriga/nvim-dap-ui",
+      version = false,
       dependencies = {
         "mfussenegger/nvim-dap",
         "nvim-neotest/nvim-nio",
@@ -703,7 +720,14 @@ require("lazy").setup({
         vim.keymap.set({ "n" }, "<leader>dr", ":lua require'dap'.continue()<CR>", { noremap = true, silent = true })
       end,
     },
+    {
+      "nvim-neotest/nvim-nio",
+      version = false,
+      lazy = true,
+    },
   },
+  defaults = { version = "*" },
   install = { colorscheme = { "solarized" } },
-  checker = { enabled = true },
+  -- Only fetch and show pending updates in `:Lazy`; review them there before updating.
+  checker = { enabled = true, notify = false },
 })
