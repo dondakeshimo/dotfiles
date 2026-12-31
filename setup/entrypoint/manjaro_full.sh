@@ -36,13 +36,23 @@ REPO=$HOME/src/github.com/dondakeshimo/dotfiles
     )
     # Upgrade the whole system together, since partial upgrades are not supported.
     # https://wiki.archlinux.org/title/System_maintenance#Partial_upgrades_are_unsupported
-    sudo pacman -Syu --needed "${PACKAGES[@]}"
+    PACMAN_OPTS=(--needed)
+    # Nobody can answer the prompts in CI.
+    if [ -n "$CI" ]; then
+        PACMAN_OPTS+=(--noconfirm)
+    fi
+    sudo pacman -Syu "${PACMAN_OPTS[@]}" "${PACKAGES[@]}"
 }
 
 
 : "Clone dotfiles repository" && {
     if [ -d "$REPO" ]; then
         echo "Repository is already cloned"
+    elif [ -n "$GITHUB_REPOSITORY" ] && [ -n "$GITHUB_REF" ]; then
+        # In GitHub Actions, clone the ref under test instead of the default branch.
+        git clone "https://github.com/$GITHUB_REPOSITORY.git" "$REPO"
+        git -C "$REPO" fetch origin "$GITHUB_REF"
+        git -C "$REPO" checkout --detach FETCH_HEAD
     else
         git clone https://github.com/dondakeshimo/dotfiles.git "$REPO"
     fi
@@ -75,7 +85,7 @@ REPO=$HOME/src/github.com/dondakeshimo/dotfiles
     if [[ "$(getent passwd "$(id -un)" | cut -d: -f7)" == */zsh ]]; then
         echo "Login shell is already zsh"
     else
-        chsh -s /usr/bin/zsh
+        sudo chsh -s /usr/bin/zsh "$(id -un)"
     fi
 }
 
