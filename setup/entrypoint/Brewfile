@@ -1,7 +1,5 @@
 tap "hashicorp/tap"
 tap "nikitabobko/tap", trusted: true
-# Pluggable and configurable code formatting platform written in Rust
-brew "dprint"
 # Command-line fuzzy finder written in Go
 brew "fzf"
 # GitHub command-line tool

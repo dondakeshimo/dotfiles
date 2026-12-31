@@ -15,7 +15,6 @@ REPO=$HOME/src/github.com/dondakeshimo/dotfiles
 
 : "Install packages" && {
     # CLI counterparts of the Brewfile. GUI apps are not installed because this is for a server.
-    # dprint is not in the official repositories, so mise installs it.
     PACKAGES=(
         base-devel # make and C compiler to build Neovim plugins
         curl

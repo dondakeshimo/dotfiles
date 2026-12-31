@@ -7,5 +7,4 @@ node = "24"
 python = "3.14"
 uv = "latest"
 go = "latest"
-# On macOS, Homebrew installs it (setup/entrypoint/Brewfile).
-dprint = { version = "latest", os = ["linux"] }
+dprint = "latest"
