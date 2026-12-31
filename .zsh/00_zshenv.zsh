@@ -13,10 +13,15 @@ export SAVEHIST=1000000
 export LANG=en_US.UTF-8
 
 # 1Password SSH agent (ssh-keygen uses it for Git commit signing)
-export SSH_AUTH_SOCK="$HOME/.1password/agent.sock"
+# Keep the forwarded agent when connected via SSH with agent forwarding.
+if [ -z "$SSH_CONNECTION" ] || [ -z "$SSH_AUTH_SOCK" ]; then
+    export SSH_AUTH_SOCK="$HOME/.1password/agent.sock"
+fi
 
 # brew PATH setting
-eval "$(/opt/homebrew/bin/brew shellenv)"
+if [ -x /opt/homebrew/bin/brew ]; then
+    eval "$(/opt/homebrew/bin/brew shellenv)"
+fi
 
 # my binary setting
 export MYBIN="$HOME/bin"

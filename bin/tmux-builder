@@ -1,5 +1,9 @@
 #!/bin/bash
 # tmux launcher adopting each condition.
+#
+# Exit status is used by .zshrc to decide whether to close the outer shell:
+#   0     tmux ran and has finished
+#   non-0 tmux was not run (skipped or failed)
 
 # define some utilities
 is_exists() { type "$1" >/dev/null 2>&1; return $?; }
@@ -10,10 +14,10 @@ is_ssh_running() { [ ! -z "$SSH_CONNECTION" ]; }
 is_in_docker_container() { [ -f /.dockerenv ]; }
 
 # when ssh connected, not run tmux.
-is_ssh_running && exit 0
+is_ssh_running && exit 1
 
 # when is in docker container, not run tmux.
-is_in_docker_container && exit 0
+is_in_docker_container && exit 1
 
 if is_screen_or_tmux_running; then
     if is_tmux_runnning; then
@@ -24,6 +28,7 @@ if is_screen_or_tmux_running; then
         echo "  |_| |_|  |_|\___//_/\_\ "
     elif is_screen_running; then
         echo "This is on screen."
+        exit 1
     fi
 else
     if ! is_ssh_running; then

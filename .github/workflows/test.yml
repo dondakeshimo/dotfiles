@@ -12,7 +12,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     strategy:
       matrix:
-        os: [macos-latest] # Linux をメインで使っていないので macos のみ
+        os: [macos-latest]
     steps:
 
     - name: Entry Point MacOS
@@ -48,3 +48,46 @@ jobs:
       shell: zsh {0}
       env:
         TMUX: test
+
+  test-manjaro:
+    name: Test Manjaro
+    runs-on: ubuntu-latest
+    container: manjarolinux/base:latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        # Run as a normal user with sudo, as on a real machine.
+        shell: runuser -u tester -- env HOME=/home/tester bash -eo pipefail {0}
+        working-directory: /
+    steps:
+
+    - name: Create user
+      shell: bash
+      run: |
+        useradd -m tester
+        echo 'tester ALL=(ALL) NOPASSWD: ALL' > /etc/sudoers.d/tester
+
+    - name: Entry Point Manjaro
+      run: |
+        bash -c "$(curl -fsSL https://raw.githubusercontent.com/dondakeshimo/dotfiles/$GITHUB_SHA/setup/entrypoint/manjaro_full.sh)"
+
+    - name: Test login shell
+      run: |
+        getent passwd tester | grep ':/usr/bin/zsh$'
+
+    - name: Test tmux
+      run: |
+        tmux new -s test -d
+
+    # .zshrc must not close the shell when tmux is skipped
+    - name: Test zsh over SSH
+      run: |
+        zsh -ic 'echo "zsh is alive"' | grep 'zsh is alive'
+      env:
+        SSH_CONNECTION: 192.0.2.1 50000 192.0.2.2 22
+
+    - name: Test mise tools
+      run: |
+        zsh -ic 'dprint --version && node --version && betterleaks --version'
+      env:
+        SSH_CONNECTION: 192.0.2.1 50000 192.0.2.2 22
